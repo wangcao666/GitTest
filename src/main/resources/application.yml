@@ -3,10 +3,23 @@ server:
 
 spring:
   application:
-    name: spring-security-jwt-demo
+    name: vibeCodingDemo
 
-# JWT 配置:密钥长度必须 >= 32 字节(HS256 要求),生产环境请放入环境变量或配置中心
-jwt:
-  secret: matebook-security-demo-jwt-secret-key-please-change-in-production-0123456789
-  # token 有效期:2 小时(毫秒)
-  expiration-ms: 7200000
+  # 数据源、Redis、MyBatis-Plus、日志与 JWT 配置已托管到 Nacos 配置中心:
+  # Data ID: vibeCodingDemo.yaml, Group: DEFAULT_GROUP
+  # 本地配置不再保存这些内容(账号/密码/地址/密钥均从 Nacos 拉取)
+
+  cloud:
+    nacos:
+      # Nacos 服务端地址(注册中心 + 配置中心共用)
+      server-addr: 127.0.0.1:8848
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+
+  # 启动时从 Nacos 拉取配置(optional:表示 Nacos 不可用时应用仍能正常启动)
+  config:
+    import:
+      - optional:nacos:vibeCodingDemo.yaml
