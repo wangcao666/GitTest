@@ -129,6 +129,7 @@ public class DbUserDetailsService {
      */
     public LoginUser reloadUserByUserId(Long userId, String accountType) {
         userAuthService.evictUser(userId);
+
         return loadUserByUserId(userId, accountType);
     }
 
